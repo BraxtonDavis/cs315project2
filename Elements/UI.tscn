@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://cu8flw2wwmwv5"]
+
+[ext_resource type="Script" uid="uid://nrs85x3enuvl" path="res://Scripts/ui.gd" id="1_m42yt"]
+[ext_resource type="Texture2D" uid="uid://bn01b18sd88vv" path="res://Sprites/Ninja Frog/Fall (32x32).png" id="2_ptpwx"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_m42yt")
+
+[node name="txtCoins" type="Label" parent="."]
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 33.0
+offset_bottom = 27.0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="txtLives" type="Label" parent="."]
+offset_left = 98.0
+offset_top = -2.0
+offset_right = 150.0
+offset_bottom = 26.0
+scale = Vector2(2, 2)
+text = "3"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(80, 18)
+scale = Vector2(1.3125, 1.21875)
+texture = ExtResource("2_ptpwx")

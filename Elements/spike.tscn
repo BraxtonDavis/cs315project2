@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://db22dxw57of18"]
+
+[ext_resource type="Script" uid="uid://cfer47nqtv8ks" path="res://Scripts/spike.gd" id="1_7yser"]
+[ext_resource type="Texture2D" uid="uid://bueh50pv80hsj" path="res://Sprites/Floor_Spike.png" id="2_c4m3n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1k5x"]
+size = Vector2(22, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sj60i"]
+size = Vector2(15, 13)
+
+[node name="Spike" type="CharacterBody2D"]
+script = ExtResource("1_7yser")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_c4m3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_a1k5x")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_sj60i")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

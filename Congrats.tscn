@@ -1,0 +1,90 @@
+[gd_scene load_steps=6 format=3 uid="uid://cti8861wnxpxu"]
+
+[ext_resource type="Script" uid="uid://chlpm0l3dtqav" path="res://Scripts/congrats.gd" id="1_m3r7l"]
+[ext_resource type="Texture2D" uid="uid://vpng8h3cpp0o" path="res://Sprites/Congrats Background.PNG" id="1_pxgd4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m3r7l"]
+texture = ExtResource("1_pxgd4")
+modulate_color = Color(1, 1, 1, 0.592157)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6va85"]
+font_size = 80
+font_color = Color(0.768627, 0.00392157, 0.0156863, 1)
+outline_size = 12
+outline_color = Color(1, 1, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0.435294, 0.498039, 0.717647)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdfcn"]
+bg_color = Color(0, 0.726042, 0.179117, 1)
+
+[node name="Congrats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m3r7l")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_m3r7l")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONGRATULATIONS"
+label_settings = SubResource("LabelSettings_6va85")
+
+[node name="Menu" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.236
+anchor_top = 0.59
+anchor_right = 0.434
+anchor_bottom = 0.59
+offset_left = 26.128
+offset_top = -5.82001
+offset_right = 26.032
+offset_bottom = 43.18
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdfcn")
+text = "Menu"
+
+[node name="Quit" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.236
+anchor_top = 0.59
+anchor_right = 0.434
+anchor_bottom = 0.59
+offset_left = 350.128
+offset_top = -5.32001
+offset_right = 350.032
+offset_bottom = 43.68
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdfcn")
+text = "Quit"
+
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

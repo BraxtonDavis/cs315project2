@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://d372381ykxqis"]
+
+[ext_resource type="Texture2D" uid="uid://41vxe8752t16" path="res://Sprites/black background.jpg" id="1_if853"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ex68u"]
+texture = ExtResource("1_if853")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6bi5g"]
+font_size = 48
+font_color = Color(1, 0.247059, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0ggs"]
+bg_color = Color(1.58831e-06, 0.399105, 0.180894, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhlqb"]
+
+[node name="Death Screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ex68u")
+
+[node name="GameOver" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over!"
+label_settings = SubResource("LabelSettings_6bi5g")
+
+[node name="Deaths" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.0
+offset_top = 55.0
+offset_right = 52.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Deaths: "
+label_settings = SubResource("LabelSettings_6bi5g")
+
+[node name="Death_Count" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = 57.0
+offset_right = 88.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+label_settings = SubResource("LabelSettings_6bi5g")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 413.0
+offset_top = 448.0
+offset_right = 716.0
+offset_bottom = 525.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_y0ggs")
+text = "Play Again"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 523.0
+offset_right = 717.0
+offset_bottom = 600.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_hhlqb")
+text = "Quit"
+
+[connection signal="pressed" from="Button" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_quit_pressed"]

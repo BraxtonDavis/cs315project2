@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwg677pg680l8"
+path="res://.godot/imported/Iceland Theme.mp3-791ea77ddce512be291231881f95315f.mp3str"
+
+[deps]
+
+source_file="res://sounds/Iceland Theme.mp3"
+dest_files=["res://.godot/imported/Iceland Theme.mp3-791ea77ddce512be291231881f95315f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

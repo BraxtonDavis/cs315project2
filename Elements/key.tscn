@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://7wbpos5l100y"]
+
+[ext_resource type="Script" uid="uid://clx5adgronp6d" path="res://Scripts/key.gd" id="1_mrq01"]
+[ext_resource type="Texture2D" uid="uid://vsn4tnp7f082" path="res://Sprites/Key.png" id="2_c7vgs"]
+[ext_resource type="AudioStream" uid="uid://d2gu8e0lyahvv" path="res://sounds/mixkit-magic-key-2840.wav" id="3_c7vgs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2kyvx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_434jj"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_litcc"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(20, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rgrj"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(40, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4ibe"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(0, 20, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxn7g"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(20, 20, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xngbn"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(40, 20, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14s5p"]
+atlas = ExtResource("2_c7vgs")
+region = Rect2(0, 40, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e2dwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_434jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_litcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rgrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4ibe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxn7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xngbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14s5p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Key" type="Area2D"]
+script = ExtResource("1_mrq01")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2kyvx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -1)
+sprite_frames = SubResource("SpriteFrames_e2dwf")
+autoplay = "default"
+frame_progress = 0.244356
+
+[node name="Key_Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_c7vgs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
